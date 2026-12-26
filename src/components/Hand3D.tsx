@@ -15,7 +15,7 @@ let sharedDracoLoader: DRACOLoader | null = null;
 function getSharedDracoLoader(): DRACOLoader {
   if (!sharedDracoLoader) {
     sharedDracoLoader = new DRACOLoader();
-    sharedDracoLoader.setDecoderPath("/draco/");
+    sharedDracoLoader.setDecoderPath(`${import.meta.env.BASE_URL}draco/`);
     sharedDracoLoader.preload();
   }
   return sharedDracoLoader;
@@ -38,7 +38,7 @@ const VARIANT_CONFIG: Record<
   }
 > = {
   human: {
-    glbPath: "/home-3/human-hand.glb",
+    glbPath: `${import.meta.env.BASE_URL}home-3/human-hand.glb`,
     ambientColor: 0xfff4f0,
     hemiSky: 0xffe9e2,
     hemiGround: 0xc8a4d8,
@@ -51,7 +51,7 @@ const VARIANT_CONFIG: Record<
     bottomY: -1.16,
   },
   robotic: {
-    glbPath: "/home-3/robotic-hand.glb",
+    glbPath: `${import.meta.env.BASE_URL}home-3/robotic-hand.glb`,
     ambientColor: 0xf4f8ff,
     hemiSky: 0xe6f4ff,
     hemiGround: 0xc3a8e8,
